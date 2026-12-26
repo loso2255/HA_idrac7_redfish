@@ -1,4 +1,4 @@
-"""Config flow and options flow for the HA_idrac_redfish integration."""
+"""Config flow and options flow for the ha_idrac_redfish integration."""
 from __future__ import annotations
 
 import copy

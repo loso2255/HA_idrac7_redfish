@@ -1,0 +1,82 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "data": {
+          "host": "[%key:common::config_flow::data::host%]",
+          "username": "[%key:common::config_flow::data::username%]",
+          "password": "[%key:common::config_flow::data::password%]",
+          "idrac_version": "iDRAC version",
+          "time_delay": "Polling time (seconds)"
+        }
+      },
+      "embsys": {
+        "title": "Select Embedded Systems",
+        "description": "Select which embedded systems to monitor on iDRAC {service_tag}"
+      }
+    },
+    "error": {
+      "retries_exhausted": "Connection retries exhausted",
+      "cannot_connect": "[%key:common::config_flow::error::cannot_connect%]",
+      "invalid_auth": "[%key:common::config_flow::error::invalid_auth%]",
+      "unknown": "[%key:common::config_flow::error::unknown%]"
+    },
+    "abort": {
+      "already_configured": "[%key:common::config_flow::abort::already_configured_device%]"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "credentials": "Update credentials",
+          "systems": "Configure systems",
+          "subdevices": "Configure hardware devices"
+        }
+      },
+      "credentials": {
+        "title": "Update iDRAC Credentials",
+        "description": "Update connection credentials for {service_tag} ({host})",
+        "data": {
+          "host": "[%key:common::config_flow::data::host%]",
+          "username": "[%key:common::config_flow::data::username%]",
+          "password": "[%key:common::config_flow::data::password%]",
+          "idrac_version": "iDRAC version",
+          "time_delay": "[%key:component::ha_idrac_redfish::config::step::user::data::time_delay%]"
+        }
+      },
+      "systems": {
+        "title": "Configure Embedded Systems",
+        "description": "Enable or disable monitoring for embedded systems on {service_tag} ({host})"
+      },
+      "subdevices": {
+        "title": "Configure Hardware Devices",
+        "description": "Choose which populated hardware components of enabled systems on {service_tag} ({host}) are registered as devices",
+        "data": {
+          "enable_cpus": "CPUs (Processors)",
+          "enable_memory": "RAM modules (DIMMs)",
+          "enable_disks": "Physical disks (HDD / SSD / NVMe)",
+          "enable_pcie": "PCIe devices",
+          "enable_fans": "Cooling fans",
+          "enable_psus": "Power supplies (PSUs)"
+        }
+      }
+    },
+    "error": {
+      "retries_exhausted": "Connection retries exhausted",
+      "cannot_connect": "[%key:common::config_flow::error::cannot_connect%]",
+      "invalid_auth": "[%key:common::config_flow::error::invalid_auth%]",
+      "unknown": "[%key:common::config_flow::error::unknown%]"
+    }
+  },
+  "selector": {
+    "idrac_version": {
+      "options": {
+        "auto": "Auto (recommended)",
+        "idrac7": "iDRAC 7 (12G)",
+        "idrac8": "iDRAC 8 (13G)",
+        "idrac9": "iDRAC 9 (14G-16G)"
+      }
+    }
+  }
+}

@@ -1,4 +1,4 @@
-"""Integration, ConfigFlow, Device topology, Coordinator, and Entity tests for HA_idrac_redfish."""
+"""Integration, ConfigFlow, Device topology, Coordinator, and Entity tests for ha_idrac_redfish."""
 from __future__ import annotations
 
 import asyncio
@@ -14,7 +14,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import UpdateFailed
 
-from custom_components.HA_idrac_redfish import (
+from custom_components.ha_idrac_redfish import (
     binary_sensor as bin_mod,
     config_flow as cf_mod,
     const as const_mod,
@@ -22,7 +22,7 @@ from custom_components.HA_idrac_redfish import (
     devices as dev_mod,
     sensor as sensor_mod,
 )
-from custom_components.HA_idrac_redfish.connectors import (
+from custom_components.ha_idrac_redfish.connectors import (
     DriveReading,
     FanReading,
     MemoryReading,
@@ -35,14 +35,14 @@ from custom_components.HA_idrac_redfish.connectors import (
     TemperatureReading,
     ThermalTelemetry,
 )
-from custom_components.HA_idrac_redfish.entities import (
+from custom_components.ha_idrac_redfish.entities import (
     GenericHealthBinarySensor,
     ServerPowerButton,
     build_chassis_unit_binary_sensors,
 )
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-COMPONENT_ROOT = REPO_ROOT / "custom_components" / "HA_idrac_redfish"
+COMPONENT_ROOT = REPO_ROOT / "custom_components" / "ha_idrac_redfish"
 
 
 class TestConfigFlowRegistration(unittest.TestCase):

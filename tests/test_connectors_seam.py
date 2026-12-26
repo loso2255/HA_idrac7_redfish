@@ -13,8 +13,8 @@ from unittest.mock import patch
 
 from redfish.rest.v1 import InvalidCredentialsError, RetriesExhaustedError
 
-from custom_components.HA_idrac_redfish import connectors
-from custom_components.HA_idrac_redfish.connectors import (
+from custom_components.ha_idrac_redfish import connectors
+from custom_components.ha_idrac_redfish.connectors import (
     BaseRedfishConnector,
     DriveReading,
     FanReading,
@@ -36,7 +36,7 @@ from custom_components.HA_idrac_redfish.connectors import (
 )
 
 COMPONENT_ROOT = (
-    Path(__file__).resolve().parent.parent / "custom_components" / "HA_idrac_redfish"
+    Path(__file__).resolve().parent.parent / "custom_components" / "ha_idrac_redfish"
 )
 
 

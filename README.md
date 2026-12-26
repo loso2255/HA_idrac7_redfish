@@ -1,4 +1,4 @@
-# HA_idrac_redfish
+# ha_idrac_redfish
 
 Home Assistant custom integration for monitoring and controlling **Dell PowerEdge** servers via the **iDRAC Redfish API**.
 
@@ -29,16 +29,23 @@ Supports **iDRAC7 (12G)**, **iDRAC8 (13G)**, and **iDRAC9 (14G–16G)** with aut
 
 ## Installation
 
-Copy `custom_components/HA_idrac_redfish` into your Home Assistant `/config/custom_components/` folder:
+### Via HACS (Custom Repository)
+1. Open **HACS** in Home Assistant.
+2. Go to **Integrations → ⋮ → Custom repositories**.
+3. Add `https://github.com/loso2255/HA_idrac7_redfish` with category **Integration**.
+4. Search for **ha_idrac_redfish**, download it, and restart Home Assistant.
+
+### Manual
+Copy `custom_components/ha_idrac_redfish` into your Home Assistant `/config/custom_components/` folder:
 
 ```bash
 git clone https://github.com/loso2255/HA_idrac7_redfish.git
-cp -r HA_idrac7_redfish/custom_components/HA_idrac_redfish /config/custom_components/
+cp -r HA_idrac7_redfish/custom_components/ha_idrac_redfish /config/custom_components/
 ```
 
-Restart Home Assistant, then go to **Settings → Devices & Services → Add Integration** and search for **HA_idrac_redfish**.
+Restart Home Assistant, then go to **Settings → Devices & Services → Add Integration** and search for **ha_idrac_redfish**.
 
-> **Note:** The folder inside `custom_components/` must be named exactly `HA_idrac_redfish`.
+> **Note:** The folder inside `custom_components/` must be named exactly `ha_idrac_redfish`.
 
 ---
 

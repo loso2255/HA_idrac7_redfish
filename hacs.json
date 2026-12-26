@@ -1,0 +1,5 @@
+{
+  "name": "ha_idrac_redfish",
+  "homeassistant": "2026.11.0",
+  "render_readme": true
+}

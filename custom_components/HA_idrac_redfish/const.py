@@ -1,7 +1,7 @@
-"""Constants for the HA_idrac_redfish integration."""
+"""Constants for the ha_idrac_redfish integration."""
 from __future__ import annotations
 
-DOMAIN = "HA_idrac_redfish"
+DOMAIN = "ha_idrac_redfish"
 
 # ---------------------------------------------------------------------------
 # Config entry data layout

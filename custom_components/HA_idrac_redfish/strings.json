@@ -42,7 +42,7 @@
           "username": "[%key:common::config_flow::data::username%]",
           "password": "[%key:common::config_flow::data::password%]",
           "idrac_version": "iDRAC version",
-          "time_delay": "[%key:component::HA_idrac_redfish::config::step::user::data::time_delay%]"
+          "time_delay": "[%key:component::ha_idrac_redfish::config::step::user::data::time_delay%]"
         }
       },
       "systems": {

@@ -1,13 +1,14 @@
 {
-  "version": "0.2.0",
-  "domain": "HA_idrac_redfish",
-  "name": "HA_idrac_redfish",
+  "version": "0.2.1",
+  "domain": "ha_idrac_redfish",
+  "name": "ha_idrac_redfish",
   "codeowners": [
     "@loso2255"
   ],
   "config_flow": true,
   "dependencies": [],
-  "documentation": "https://github.com/loso2255/HA_idrac_redfish",
+  "documentation": "https://github.com/loso2255/HA_idrac7_redfish",
+  "issue_tracker": "https://github.com/loso2255/HA_idrac7_redfish/issues",
   "homekit": {},
   "iot_class": "local_polling",
   "requirements": [
