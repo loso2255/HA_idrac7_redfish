@@ -1,45 +1,73 @@
-# HA_idrac7_redfish
+# HA_idrac_redfish
 
-installation with home assistant vscode server:
+Home Assistant custom integration for monitoring and controlling **Dell PowerEdge** servers via the **iDRAC Redfish API**.
 
-right click -> create a folder named -> custom_components
+Supports **iDRAC7 (12G)**, **iDRAC8 (13G)**, and **iDRAC9 (14G–16G)** with automatic generation detection (or manual override).
 
-or
+---
 
-mkdir custom_components
+## What It Monitors & Controls
 
-cd custom_components
+- **iDRAC Controller**: health status, reset buttons, and EventService/SSE status.
+- **Server / Embedded System**: power & health status (5s polling), total power draw (`W`), board/chassis temperatures (`°C`), total memory (`GiB`), power action buttons, and **Next Boot Override** selector.
+- **Hardware Sub-Devices** *(only populated slots are created)*:
+  - **CPUs**: health, temperature, power draw, cores, max clock speed
+  - **RAM (DIMMs)**: health, capacity, speed, temperature, power draw
+  - **Drives (HDD/SSD/NVMe)**: health (with failure prediction), capacity, media life left, temperature, power draw, link speed
+  - **PCIe Devices**: health, temperature, power draw, lanes in use
+- **Chassis Units** *(absent bays excluded)*:
+  - **Cooling Fans**: health, speed (`RPM` or `%`)
+  - **PSUs**: health, input voltage (`V`), rated capacity (`W`)
 
+### Reliability
+- Single thread-safe Redfish session per iDRAC controller (re-authenticates only on `401`).
+- Partial failure isolation: if one sensor group fails, only those entities become `unavailable`.
+- Entities are preserved as `unavailable` when Home Assistant restarts while the server is powered off.
+- Translations available in **English** and **Italian**.
+
+---
+
+## Installation
+
+Copy `custom_components/HA_idrac_redfish` into your Home Assistant `/config/custom_components/` folder:
+
+```bash
 git clone https://github.com/loso2255/HA_idrac7_redfish.git
+cp -r HA_idrac7_redfish/custom_components/HA_idrac_redfish /config/custom_components/
+```
 
------------------------------------------------------
+Restart Home Assistant, then go to **Settings → Devices & Services → Add Integration** and search for **HA_idrac_redfish**.
 
-## IMPORTANT NOTE
-- in order to get a correct info retrival from idrac redfish, the initial configuration MUST be done with the server powered ON (power ON the server before try to add the device to home assistant).
-  this i because redfish does not expose all' sensor when the server is in off state
+> **Note:** The folder inside `custom_components/` must be named exactly `HA_idrac_redfish`.
 
-- this plugin should work with any idrac Version but is only teste on my Idrac7
+---
 
-- please report any bug in the issue
+## Configuration
 
---------------------------------
-# structural idea / Roadmap
+During setup, you can pick which Embedded Systems to monitor. From the integration's **Options** menu you can:
+- Update host, credentials, iDRAC generation, and polling interval.
+- Enable or disable specific Embedded Systems.
+- Toggle hardware categories independently (**CPUs**, **RAM**, **Disks**, **PCIe**, **Cooling fans**, **PSUs**).
 
-- with 1 redfish session (singleton login) [OK]
+---
 
-- handle each sub_device like Embedded.System.1 or Embedded.System.2 or iDrac.Managers.1 ecc...
-  separately [OK]
+## Important Notes
 
--  add sensor:
-    -  power status [OK]
-    -  general Health Status [OK]
-    -  Fan RPM speed [OK]
-    -  Power Usage [OK]
-    -  PSU input voltage [OK]
-    -  Temperature from idrac [OK]
+- **First-time setup must be done with the server powered ON**: iDRAC Redfish does not expose all sensors and hardware inventory while the host is off. After the initial setup, HA restarts while powered off will keep existing entities as `unavailable`.
+- Live hardware testing has been done on **iDRAC7** and **iDRAC9**. **iDRAC8** is implemented and unit-tested, but I don't have an iDRAC8 server to test on real hardware.
+- Compatible with **Home Assistant 2026.11+** (with fallback for older versions) and **Python 3.14**.
+- Please report bugs or firmware quirks via GitHub Issues.
 
--  add button:
-    -  button for change power status of the server [OK]
+---
 
-- each sub_device can be registered or not in the config_flow (and later added or removed)  [OK]
-- add the possibility to modify credential, and enable or disable system [OK]
+## Running Tests
+
+```powershell
+.\venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+---
+
+## Note from the dev
+
+Have fun! I hope this becomes more useful over time and that I won't have to make breaking changes.
