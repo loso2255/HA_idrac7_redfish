@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="custom_components/ha_idrac_redfish/brand/logo.png" alt="ha_idrac_redfish logo" width="180" />
+</p>
+
 # ha_idrac_redfish
 
 Home Assistant custom integration for monitoring and controlling **Dell PowerEdge** servers via the **iDRAC Redfish API**.
